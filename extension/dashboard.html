@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LocalMind</title>
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="shortcut icon" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <meta name="msapplication-TileImage" content="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="minimalist-mode">
+
+  <nav class="sidebar">
+    <div class="branding">
+      <img src="images/logo.svg" alt="LocalMind" class="logo" id="logo-refresh" title="Refresh Mind" />
+    </div>
+    <div class="sidebar-bottom">
+       <div id="filter-menu" class="filter-popup hidden">
+          <button class="filter-opt active" data-type="all">Everything</button>
+          <button class="filter-opt" data-type="movie">Movies</button>
+          <button class="filter-opt" data-type="book">Books</button>
+          <button class="filter-opt" data-type="music">Music</button>
+          <button class="filter-opt" data-type="video">Videos</button>
+          <button class="filter-opt" data-type="image">Images</button>
+          <button class="filter-opt" data-type="product">Products</button>
+          <button class="filter-opt" data-type="note">Notes</button>
+          <button class="filter-opt" data-type="todo">Todos</button>
+       </div>
+       
+       <input type="file" id="import-input" class="hidden" accept=".json" />
+       
+       <button id="export-btn" class="sidebar-icon" title="Export Backup">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+       </button>
+
+       <button id="import-btn" class="sidebar-icon" title="Restore Backup">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+       </button>
+
+       <button id="filter-btn" class="sidebar-icon" title="Filter View">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+       </button>
+
+       <button id="trash-bin" class="sidebar-icon trash-bin" title="Drag here to delete">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+       </button>
+    </div>
+  </nav>
+
+  <div class="app-content" id="drop-zone">
+    <header class="top-header">
+      <div class="search-bar-wrap">
+        <div class="inner">
+          <input type="text" id="search-input" placeholder="Search your mind…" autocomplete="off" />
+        </div>
+      </div>
+    </header>
+
+    <main class="masonry-container" id="grid"></main>
+  </div>
+
+  <button id="add-btn" class="fab-add">+</button>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-overlay hidden">
+    <div class="modal-content detail-card">
+      <button class="close-modal" id="close-detail">×</button>
+      <div class="detail-media" id="detail-media"></div>
+      <div class="detail-sidebar">
+        <div id="view-meta" class="detail-meta">
+           <span id="detail-type" class="badge">LINK</span>
+        </div>
+
+        <div id="edit-meta" class="detail-meta d-none">
+           <select id="edit-type" class="edit-field">
+             <option value="link">Link</option><option value="note">Note</option><option value="todo">Todo</option>
+             <option value="product">Product</option><option value="movie">Movie</option><option value="book">Book</option>
+             <option value="video">Video</option><option value="music">Music</option><option value="image">Image</option>
+           </select>
+        </div>
+
+        <h2 id="detail-title">Title</h2>
+        <input type="text" id="edit-title" class="edit-field d-none" placeholder="Title" />
+
+        <div id="edit-link-group" class="d-none">
+            <input type="text" id="edit-url" class="edit-field" placeholder="Source URL" />
+        </div>
+
+        <div id="detail-price" class="price-display d-none"></div>
+        <div id="edit-price-group" class="d-none">
+            <input type="text" id="edit-price" class="edit-field" placeholder="Price" />
+        </div>
+
+        <div id="detail-text-content" class="note-text d-none"></div>
+        <textarea id="edit-text-content" class="edit-field d-none" style="height: 200px;" placeholder="Content..."></textarea>
+
+        <div id="edit-image-group" class="d-none">
+            <input type="text" id="edit-image-url" class="edit-field" placeholder="Image URL" />
+            <input type="file" id="edit-image-file" class="form-input" accept="image/*" />
+        </div>
+
+        <p id="detail-date" style="font-size:11px; color:#BBB; margin-top:auto;">Saved on date</p>
+        
+        <div class="detail-actions">
+          <div id="view-actions">
+             <div style="display:flex; gap:10px;">
+               <a href="#" target="_blank" id="detail-link" class="action-btn btn-black">Open</a>
+               <button id="btn-pin-toggle" class="action-btn">Pin to Top</button>
+               <button id="btn-edit-mode" class="action-btn">Edit</button>
+             </div>
+             <button id="btn-delete-ask" class="action-btn btn-danger" style="width:100%; margin-top:10px;">Delete</button>
+          </div>
+          <div id="edit-actions" class="d-none">
+             <div style="display:flex; gap:10px;">
+               <button id="btn-cancel-edit" class="action-btn">Cancel</button>
+               <button id="btn-save-edit" class="action-btn btn-black">Save</button>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Modal -->
+  <div id="add-modal" class="modal-overlay hidden">
+    <div class="modal-content small-modal" style="padding:32px; width:400px;">
+      <h3 style="margin:0 0 24px; font-family:var(--font-serif); font-size:24px;">Add to Mind</h3>
+      <div class="form-group"><select id="add-type" class="form-input">
+          <option value="link">Link</option><option value="note">Note</option><option value="todo">Todo</option>
+          <option value="product">Product</option><option value="image">Image</option><option value="video">Video</option>
+      </select></div>
+      <div id="group-url" class="form-group"><input type="text" id="add-url" class="form-input" placeholder="URL" /></div>
+      <div id="group-file" class="form-group d-none"><input type="file" id="add-file" class="form-input" accept="image/*" /></div>
+      <div id="group-video-file" class="form-group d-none"><input type="file" id="add-video-file" class="form-input" accept="video/*" /></div>
+      <div id="group-text" class="form-group d-none"><textarea id="add-text" class="form-input" style="height:120px;" placeholder="Content..."></textarea></div>
+      <div class="form-group"><input type="text" id="add-title" class="form-input" placeholder="Title (Optional)" /></div>
+      <div id="group-price" class="form-group d-none"><input type="text" id="add-price" class="form-input" placeholder="Price" /></div>
+      <div style="display:flex; gap:12px; margin-top:12px;">
+        <button id="cancel-add" class="action-btn">Cancel</button>
+        <button id="confirm-add" class="action-btn btn-black">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div id="delete-modal" class="modal-overlay hidden">
+    <div class="modal-content alert-modal" style="padding:32px; width:320px; text-align:center;">
+      <h3 style="margin:0 0 12px; font-family:var(--font-serif);">Forget this?</h3>
+      <p style="font-size:14px; color:#666; margin-bottom:24px;">This cannot be undone.</p>
+      <div style="display:flex; gap:10px;">
+        <button id="cancel-delete" class="action-btn">Keep</button>
+        <button id="confirm-delete" class="action-btn btn-danger">Forget</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

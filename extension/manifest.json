@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "LocalMind",
+  "version": "4.4",
+  "description": "Your local, serverless second brain.",
+  "action": {
+    "default_title": "Save to LocalMind",
+    "default_icon": "images/logo.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "contextMenus",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "images/logo.png",
+    "32": "images/logo.png",
+    "48": "images/logo.png",
+    "128": "images/logo.png"
+  }
+}
